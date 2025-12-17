@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/base1::layout(~{::section})">
+<head>
+  <meta charset="ISO-8859-1">
+  <title>This is user page</title>
+</head>
+<body>
+<section>
+  <div class="form-container">
+    <h2>UPDATE CONTACT</h2>
+    <form action="#"
+          method="post"
+          th:object="${contact}"
+          th:action="@{/user/process-update}"
+          enctype="multipart/form-data"
+          class="mt-2" >
+
+      <div th:if="${session.message}" th:classappend="'alert-'+${session.message.type}" class="alert" role="alert">
+        <span th:text="${session.message.content}"></span>
+        <th:block th:text="${@sessionHelper.removeMessageFromSession()}"></th:block>
+      </div>
+
+      <input type="hidden" th:value="${contact.cId}" name="cId">
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input th:value="${contact.name}" type="text" id="name" name="name" placeholder="Enter full name" required>
+      </div>
+      <div class="form-group">
+        <label for="nickname">Nickname</label>
+        <input th:value="${contact.nickName}" type="text" id="nickname" name="nickName" placeholder="Enter nickname">
+      </div>
+      <div class="form-group">
+        <label for="work">Work</label>
+        <input th:value="${contact.work}" type="text" id="work" name="work" placeholder="Enter job title or company">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input th:value="${contact.email}" type="email" id="email" name="email" placeholder="Enter email address" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input th:value="${contact.phone}" type="number" id="phone" name="phone" placeholder="Enter phone number" required>
+      </div>
+      <div class="form-group">
+        <label for="image">Profile Image</label>
+        <input type="file" id="image" name="profileImage" accept="image/*">
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea th:text="${contact.description}" id="description" name="description" rows="4" placeholder="Enter a brief description"></textarea>
+      </div>
+      <button type="submit">UPDATE CONTACT</button>
+    </form>
+  </div>
+
+</section>
+</body>
+</html>

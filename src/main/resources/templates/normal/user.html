@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/base1::layout(~{::section})">
+<head>
+<meta charset="ISO-8859-1">
+<title>This is user page</title>
+</head>
+<body>
+	<section>
+		<div class="user-profile">
+			<div class="profile-image">
+				<img th:src="@{/images/{user.imageUrl}.jpg}" alt="User Profile Image">
+			</div>
+			<div class="profile-details">
+				<p><strong>ID:</strong> <span th:text="${user.id}"></span></p>
+				<p><strong>Name:</strong> <span th:text="${user.name}"></span></p>
+				<p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+				<p><strong>Role:</strong> <span th:text="${user.role}"></span></p>
+				<p><strong>Active:</strong> <span th:text="${user.enabled ? 'Yes' : 'No'}"></span></p>
+				<p><strong>About:</strong> <span th:text="${user.about}"></span></p>
+				<div class="profile-actions">
+					<form th:action="@{'/user/'+${user.id}+'/delete'}" th:object="${user}" method="POST">
+						<input type="hidden" th:field="*{id}">
+						<button type="submit">Delete</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

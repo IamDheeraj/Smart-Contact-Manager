@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="base::layout(~{::section})">
+<head>
+<meta charset="ISO-8859-1">
+<title>Sign Up Page</title>
+</head>
+<body>
+	<section>
+		<div class="container">
+			<div class="row">
+				<div class="col-md-8 offset-md-2">
+					<div class="my-card mt-3">
+
+
+					<!--  Message Display-->
+						<div th:if="${session.message}"
+							th:classappend="${session.message.type}" class="alert"
+							role="alert">
+							<p th:text="${session.message.content}"></p>
+							<th:block th:text="${@sessionHelper.removeMessageFromSession()}"></th:block>
+						</div>
+
+
+						
+
+						<h1 class="text-center">Register Here</h1>
+
+						<form action="" th:action="@{/do_register}" method="post"
+							th:object="${user}">
+							<!-- Name -->
+							<div class="form-group">
+								<label for="name">Your Name</label> <input name="name"
+									type="text" class="form-control" id="name"
+									aria-describedby="emailHelp" placeholder="Enter your name"
+									required th:value="${user.name}">
+							</div>
+
+							<!-- Email -->
+							<div class="form-group">
+								<label for="email">Email Address</label> <input name="email"
+									type="email" class="form-control" id="email"
+									aria-describedby="emailHelp" placeholder="Enter Your Email"
+									required th:value="${user.email}">
+							</div>
+
+							<!-- Password -->
+							<div class="form-group">
+								<label for="password_field">Password</label> <input
+									name="password" type="password" class="form-control"
+									id="password_field" aria-describedby="emailHelp"
+									placeholder="Enter password" required>
+							</div>
+
+							<!-- About Textarea -->
+							<div class="form-group">
+								<textarea th:value="${user.about}" name="about"
+									placeholder="Enter something about yourself"
+									class="form-control" rows="10" th:text="${user.about}"></textarea>
+							</div>
+
+							<!-- Terms and Conditions -->
+							<div class="form-group form-check text-center">
+								<input type="checkbox" name="agreement" class="form-check-input"
+									id="agreement" /> <label for="agreement">Accept terms
+									and conditions</label>
+							</div>
+
+							<!-- Buttons -->
+							<div>
+								<button type="submit" class="btn bg-primary text-white">Submit</button>
+								<button type="reset" class="btn btn-warning text-white">Reset</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

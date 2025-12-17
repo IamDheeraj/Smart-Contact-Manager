@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/base1::layout(~{::section})">
+<head>
+<meta charset="ISO-8859-1">
+<title>View Contact</title>
+</head>
+<body>
+	<section>
+		<h3 class="text-center text-info">Your Contacts</h3>
+
+		<div th:if="${session.messageForDelete}" th:classappend="'alert-'+${session.messageForDelete.type}" class="alert" role="alert">
+			<span th:text="${session.messageForDelete.content}"></span>
+			<th:block th:text="${@sessionHelper.removeMessage()}"></th:block>
+		</div>
+
+
+
+		<table class="table">
+		  <thead>
+		    <tr>
+		      <th scope="col">Contact ID</th>
+		      <th scope="col">Name</th>
+		      <th scope="col">Email</th>
+		      <th scope="col">Phone No</th>
+		      <th scope="col">Action</th>
+		    </tr>
+		  </thead>
+		  
+		  <tbody>
+		    <tr th:each=" c : ${contact}">
+		      <th scope="row" th:text="'2024'+${c.cId}">1</th>
+		      <td>
+				  <img th:src="@{'/img/'+${c.image}}" alt="profile picture" class="profile_picture">
+				  
+				  <span th:text="${c.name}"></span>
+				  
+			  </td>
+
+				<td> <a th:href="@{'/user/'+${c.cId}+'/contact'}"><span th:text="${c.email}"></span> </a></td>
+
+		      <td th:text="${c.phone}"></td>
+
+		      <td >
+				  <a style="display: block;" th:onclick="|deleteContact(${c.cId})|" class="btn btn-danger btn-sm ">Delete</a>
+
+				  <form
+				  method="post"
+				  th:action="@{'/user/update-contact/'+${c.cId}}"
+				  class="mt-2">
+					  <button type="submit" class="btn btn-primary btn-sm mt-2">Update</button>
+				  </form>
+		      </td>
+		    </tr>
+		    
+  </tbody>
+  
+			
+  
+</table>
+
+		<nav aria-label="Page navigation example">
+			<ul class="pagination">
+				<li th:if="${current != 0}" class="page-item"><a class="page-link" th:href="${current-1}">Previous</a></li>
+				<li class="page-item" th:each=" i : ${#numbers.sequence(1,totalPages)}" th:classappend="${current==i-1?'active':''}"><a class="page-link" th:href="@{'/user/show-contact/'+${i-1}}"><span th:text="${i}"></span></a></li>
+				<li th:if="${current+1 != totalPages}" class="page-item"><a class="page-link" th:href="${current+1}">Next</a></li>
+			</ul>
+		</nav>
+		
+	</section>
+</body>
+</html>
